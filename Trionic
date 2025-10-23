@@ -1,0 +1,49 @@
+#include <stdbool.h>
+#include <stddef.h>
+
+bool isTrionic(int* nums, int n) {
+    if (n < 4) {
+        return false;
+    }
+
+    for (int p = 1; p < n - 2; ++p) {
+        for (int q = p + 1; q < n - 1; ++q) {
+            bool inc1 = true;
+            bool dec = true;
+            bool inc2 = true;
+
+            for (int i = 0; i < p; ++i) {
+                if (nums[i] >= nums[i + 1]) {
+                    inc1 = false;
+                    break;
+                }
+            }
+            if (!inc1) {
+                continue;
+            }
+
+            for (int i = p; i < q; ++i) {
+                if (nums[i] <= nums[i + 1]) {
+                    dec = false;
+                    break;
+                }
+            }
+            if (!dec) {
+                continue;
+            }
+
+            for (int i = q; i < n - 1; ++i) {
+                if (nums[i] >= nums[i + 1]) {
+                    inc2 = false;
+                    break;
+                }
+            }
+
+            if (inc1 && dec && inc2) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
